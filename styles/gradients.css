@@ -1,0 +1,9 @@
+.bg-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.9),
+    rgba(30, 64, 175, 0.7)
+  );
+  backdrop-filter: blur(18px);
+}
+

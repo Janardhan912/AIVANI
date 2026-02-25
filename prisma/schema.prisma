@@ -1,0 +1,64 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("student")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  examPapers   ExamPaper[]
+  roadmaps     CareerRoadmap[]
+  chatMessages ChatHistory[]
+}
+
+model ExamPaper {
+  id            String   @id @default(cuid())
+  userId        String
+  college       String
+  subject       String
+  difficulty    String
+  sourceSummary String?
+  content       String
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model CareerRoadmap {
+  id         String   @id @default(cuid())
+  userId     String
+  cgpa       Float
+  skills     String // JSON-encoded string[]
+  interests  String // JSON-encoded string[]
+  targetRole String
+  content    String
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ChatHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  role      String // "user" | "assistant"
+  content   String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
