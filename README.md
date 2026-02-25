@@ -1,69 +1,143 @@
-## AI Exam Generator & Career Roadmap System
+# 🚀 AI Exam Generator & Career Roadmap OS
 
-Production-ready SaaS-style platform built with Next.js, Tailwind, MongoDB, OpenAI, and Google Gemini.
-
-### Tech Stack
-
-- **Frontend**: Next.js App Router, Tailwind CSS, Framer Motion, custom ShadCN-style UI, Lucide icons
-- **Backend**: Next.js Route Handlers (Node.js), MongoDB (Mongoose), JWT auth
-- **AI**: OpenAI (exam generator & chat), Google Gemini (career roadmap)
+Production-ready SaaS platform built with **Next.js 14**, **Prisma (SQLite)**, **JWT auth**, and **Google Gemini AI**.
 
 ---
 
-### 1. Prerequisites
+## 🧱 Tech Stack
 
-- Node.js 18+
-- MongoDB database (Atlas or self-hosted)
-- OpenAI API key
-- Google Gemini API key
+### Frontend
+
+* Next.js 14 (App Router)
+* Tailwind CSS
+* Framer Motion
+* Custom ShadCN-style components
+* Lucide icons
+
+### Backend
+
+* Next.js Route Handlers (Node runtime)
+* Prisma ORM
+* SQLite (local dev database)
+* JWT authentication
+
+### AI
+
+* Google Gemini (Career Roadmap + AI Assistant)
+* OpenAI (Optional if enabled)
 
 ---
 
-### 2. Installation
+# 📦 1. Prerequisites
+
+* Node.js 18+
+* npm
+* Google Gemini API key
+
+---
+
+# 🛠 2. Installation (After Git Clone)
 
 ```bash
-git clone <your-repo-url> ai-exam-career-app
-cd ai-exam-career-app
+git clone https://github.com/Janardhan912/AIVANI.git
+cd AIVANI
 
 npm install
 ```
 
-Create `.env` from the template:
+---
 
-```bash
-cp .env.example .env
+# 🔐 3. Environment Setup
+
+Create:
+
+```
+.env.local
 ```
 
-Fill in:
+Inside it:
 
-- `MONGODB_URI`
-- `JWT_SECRET`
-- `OPENAI_API_KEY`
-- `GEMINI_API_KEY`
+```env
+JWT_SECRET=your_super_secure_secret_here
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+To generate secure JWT secret:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
 ---
 
-### 3. Development
+# 🗄 4. Database Setup (Prisma + SQLite)
+
+Generate Prisma client:
+
+```bash
+npx prisma generate
+```
+
+Create SQLite database:
+
+```bash
+npx prisma migrate dev --name init
+```
+
+This will:
+
+* Create `prisma/dev.db`
+* Apply migrations
+* Sync schema
+
+---
+
+# ▶ 5. Start Development Server
 
 ```bash
 npm run dev
 ```
 
-Visit `http://localhost:3000`.
+Visit:
 
-Main routes:
-
-- `/` – Landing page
-- `/auth/register` – Registration
-- `/auth/login` – Login
-- `/dashboard` – Dashboard overview
-- `/dashboard/exams` – Question paper generator
-- `/dashboard/roadmap` – Career roadmap generator
-- `/dashboard/chat` – AI assistant chat
+```
+http://localhost:3000
+```
 
 ---
 
-### 4. Production Build
+# 🌍 Main Routes
+
+* `/` – Landing page
+* `/auth/register` – Registration
+* `/auth/login` – Login
+* `/dashboard` – Overview
+* `/dashboard/exams` – AI Question Paper Generator
+* `/dashboard/roadmap` – Career Roadmap Generator
+* `/dashboard/chat` – AI Assistant
+
+---
+
+# 🧠 Gemini Setup
+
+1. Go to: [https://ai.google.dev](https://ai.google.dev)
+2. Create API key
+3. Paste in `.env.local`:
+
+```env
+GEMINI_API_KEY=your_key_here
+```
+
+App uses:
+
+* `gemini-1.5-flash` for:
+
+  * Roadmap generation
+  * AI Chat
+
+---
+
+# 🚀 Production Build
 
 ```bash
 npm run build
@@ -72,72 +146,41 @@ npm start
 
 ---
 
-### 5. Deployment (Vercel)
+# ☁️ Deploy on Vercel
 
-1. Push the project to GitHub/GitLab/Bitbucket.
-2. Create a new project on Vercel and import the repository.
-3. Set environment variables in **Vercel Project → Settings → Environment Variables**:
+1. Push to GitHub
+2. Import project in Vercel
+3. Add environment variables in:
+   **Project Settings → Environment Variables**
 
-   - `MONGODB_URI`
-   - `JWT_SECRET`
-   - `OPENAI_API_KEY`
-   - `GEMINI_API_KEY`
+Add:
 
-4. Deploy. Vercel will:
+* `JWT_SECRET`
+* `GEMINI_API_KEY`
 
-   - Detect Next.js
-   - Build with `npm run build`
-   - Serve `app` directory using the App Router
+4. Deploy
 
 ---
 
-### 6. OpenAI & Gemini Setup
+# 🔒 Security Features
 
-#### OpenAI
-
-1. Go to `https://platform.openai.com`.
-2. Create an API key and copy it.
-3. Set `OPENAI_API_KEY` in `.env` (or Vercel env).
-
-The app uses:
-
-- `gpt-4.1-mini` for:
-  - Exam paper generation (`lib/ai/openai.ts`)
-  - AI assistant chat (`app/api/chat/route.ts`)
-
-#### Google Gemini
-
-1. Go to `https://ai.google.dev`.
-2. Enable the Gemini API and create an API key.
-3. Set `GEMINI_API_KEY` in `.env` (or Vercel env).
-
-The app uses:
-
-- `gemini-1.5-flash` for:
-  - Career roadmap generation (`lib/ai/gemini.ts`)
+* JWT stored in HttpOnly cookies
+* Prisma ORM prevents injection
+* Zod validation
+* Rate limiting
+* Server-side PDF handling
+* Environment variable secrets
 
 ---
 
-### 7. Security & Hardening
+# 🧪 Quick Start (Summary)
 
-- **Auth**: JWT tokens stored as HttpOnly cookies.
-- **Rate limiting**: In-memory limiter for auth and AI endpoints (`lib/rateLimiter.ts`).
-- **Validation**: All major inputs validated with Zod (`lib/validators.ts`).
-- **File uploads**: PDF size limited to 5MB and processed server-side (`lib/pdf.ts`).
-- **Sanitization**: AI responses sanitized before rendering (`utils/sanitize.ts`, `utils/markdown.tsx`).
-- **Secrets**: All secrets loaded from environment variables only.
-
----
-
-### 8. Running Locally (Quick)
+After cloning:
 
 ```bash
-cd c:\Users\Janardhan\Downloads\website
 npm install
-cp .env.example .env
-# edit .env with your real keys
+create .env.local
+npx prisma generate
+npx prisma migrate dev --name init
 npm run dev
 ```
-
-Open `http://localhost:3000` in your browser.
-
